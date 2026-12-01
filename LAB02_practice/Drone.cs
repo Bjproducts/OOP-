@@ -228,51 +228,30 @@ namespace LAB02_practice
 
         private void ProcessCollision(Drone other)
         {
-            Vector2 normal =
-                other._position - _position;
-
-            if (normal == Vector2.Zero)
+            Vector2 distance = other._position - _position;
+            if (distance == Vector2.Zero)
                 return;
 
-            float distance = normal.Length();
+            float distanceBetweenCenters = distance.Length();
+            Vector2 normal = distance / distanceBetweenCenters;
+            float combinedRadius = Radius + other.Radius;
 
-            normal = Vector2.Normalize(normal);
-
-            Vector2 relativeVelocity =
-                other._velocity - _velocity;
-
-            float velocityAlongNormal =
-                Vector2.Dot(
-                    relativeVelocity,
-                    normal
-                );
-
-            // Positive means the drones are separating.
-            if (velocityAlongNormal > 0)
-                return;
-
-            // Equal mass, perfectly elastic collision.
-            float impulseMagnitude =
-                -velocityAlongNormal;
-
-            Vector2 impulse =
-                impulseMagnitude * normal;
-
-            _velocity -= impulse;
-            other._velocity += impulse;
-
-            // Separate overlapping drones.
-            float overlap =
-                Radius + other.Radius - distance;
-
+            // Move the other drone far enough to clear the overlap.
+            float overlap = combinedRadius - distanceBetweenCenters;
             if (overlap > 0)
-            {
-                Vector2 separation =
-                    normal * ((overlap / 2f) + 0.01f);
+                other._position += normal * overlap;
 
-                _position -= separation;
-                other._position += separation;
-            }
+            // Drones that are already moving apart do not bounce again.
+            if (Vector2.Dot(other._velocity - _velocity, normal) > 0)
+                return;
+
+            // Use each radius as its share of the center-of-mass velocity.
+            Vector2 centerVelocity = _velocity * (Radius / combinedRadius)
+                + other._velocity * (other.Radius / combinedRadius);
+
+            _velocity = Vector2.Reflect(_velocity - centerVelocity, normal) + centerVelocity;
+            other._velocity = Vector2.Reflect(other._velocity - centerVelocity, -normal)
+                + centerVelocity;
 
             Collisions++;
             TotalCollisons++;
