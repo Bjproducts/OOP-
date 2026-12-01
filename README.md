@@ -1,11 +1,1 @@
-# OOP Ball Collision Lab
-
-This project contains a `Ball` class that stores a ball's center, velocity, radius,
-and hit counts. `CheckCollision` checks whether two balls overlap and calls the
-private `ProcessCollision` method from the lab handout when they do.
-
-## Run the checks
-
-```powershell
-dotnet run --project tests/BallCollision.Checks
-```
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Z_qnUeYy)
