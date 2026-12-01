@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="src/BallCollision/BallCollision.csproj" />
+  <Project Path="tests/BallCollision.Checks/BallCollision.Checks.csproj" />
 </Solution>
+
 
